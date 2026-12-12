@@ -1,0 +1,1087 @@
+{
+ "meta": {
+  "title": "Trị riêng & vectơ riêng",
+  "subtitle": "Lộ trình tự luyện · Chương 5 · <i>Interactive Linear Algebra</i>",
+  "key": "lotrinh-tririeng-ch5-v1",
+  "brand": "#2448d8",
+  "credit": "Nội dung tóm lược từ <i>Interactive Linear Algebra</i> (Dan Margalit, Joseph Rabinoff — Georgia Tech, giấy phép GNU FDL); hình minh họa lấy từ sách."
+ },
+ "units": [
+  {
+   "title": "Trị riêng và vectơ riêng",
+   "sub": "Mục 5.1 · tr. 238–252",
+   "color": "#2448d8",
+   "lessons": [
+    {
+     "title": "Vectơ riêng là gì?",
+     "notes": [
+      "Vectơ riêng",
+      "Trị riêng"
+     ],
+     "cards": [
+      {
+       "h": "Vectơ không bị đẩy lệch hướng",
+       "b": "Vectơ $v\\neq 0$ là <b>vectơ riêng</b> của ma trận vuông $A$ nếu $$Av=\\lambda v$$ với một số $\\lambda$. Số $\\lambda$ gọi là <b>trị riêng</b> ứng với $v$. Nói nôm na: nhân với $A$ chỉ <i>co giãn</i> $v$ (có thể lật chiều), không kéo nó khỏi đường thẳng qua gốc.",
+       "img": "ila-p239-1.png",
+       "src": "tr. 239",
+       "cap": "$v$ là vectơ riêng của $A$ ($Av$ cùng phương với $v$), còn $w$ không phải vectơ riêng ($Aw$ không cùng phương với $w$)."
+      },
+      {
+       "h": "Hai lưu ý nhỏ mà quan trọng",
+       "b": "<ul><li>Vectơ riêng phải <b>khác 0</b> (vì $A0=\\lambda0$ với mọi $\\lambda$).</li><li>Trị riêng thì <b>được phép bằng 0</b>: khi đó $Av=0$.</li><li>Chỉ ma trận <b>vuông</b> mới có trị riêng.</li><li>Nếu $v$ là vectơ riêng thì mọi bội $cv$ ($c\\neq0$) cũng vậy, cùng trị riêng.</li></ul>",
+       "src": "tr. 238–239"
+      }
+     ],
+     "example": {
+      "h": "Kiểm tra một vectơ",
+      "q": "$A=\\begin{pmatrix}2&2\\\\-4&8\\end{pmatrix}$. $v=\\begin{pmatrix}1\\\\1\\end{pmatrix}$ và $w=\\begin{pmatrix}2\\\\1\\end{pmatrix}$ có phải vectơ riêng?",
+      "steps": [
+       "Nhân $Av=\\begin{pmatrix}2+2\\\\-4+8\\end{pmatrix}=\\begin{pmatrix}4\\\\4\\end{pmatrix}=4v$.",
+       "Vậy $v$ là vectơ riêng, trị riêng $\\lambda=4$.",
+       "$Aw=\\begin{pmatrix}6\\\\0\\end{pmatrix}$ không là bội của $w=\\begin{pmatrix}2\\\\1\\end{pmatrix}$ ⇒ $w$ <b>không</b> là vectơ riêng."
+      ]
+     },
+     "items": [
+      {
+       "t": "tf",
+       "q": "Vectơ $0$ là vectơ riêng của mọi ma trận vuông.",
+       "a": false,
+       "e": "Sai: theo định nghĩa vectơ riêng phải khác 0, nếu không trị riêng sẽ không xác định."
+      },
+      {
+       "t": "tf",
+       "q": "Một ma trận có thể có trị riêng bằng $0$.",
+       "a": true,
+       "e": "Đúng. Ví dụ $\\begin{pmatrix}1&3\\\\2&6\\end{pmatrix}\\begin{pmatrix}-3\\\\1\\end{pmatrix}=0$."
+      },
+      {
+       "t": "mcq",
+       "q": "Nếu $Av=3v$ với $v\\neq0$ thì $A(5v)$ bằng:",
+       "o": [
+        "$15v$",
+        "$3v$",
+        "$5v$",
+        "$8v$"
+       ],
+       "a": 0,
+       "e": "$A(5v)=5Av=5\\cdot3v=15v$: $5v$ cũng là vectơ riêng với trị riêng 3."
+      },
+      {
+       "t": "match",
+       "q": "Ghép thuật ngữ với nghĩa",
+       "p": [
+        [
+         "Eigenvector",
+         "Vectơ riêng"
+        ],
+        [
+         "Eigenvalue",
+         "Trị riêng"
+        ],
+        [
+         "Eigenspace",
+         "Không gian riêng"
+        ],
+        [
+         "Characteristic polynomial",
+         "Đa thức đặc trưng"
+        ]
+       ],
+       "e": "Tiền tố tiếng Đức eigen nghĩa là “của chính nó”."
+      },
+      {
+       "t": "gen",
+       "g": "eigcheck"
+      },
+      {
+       "t": "gen",
+       "g": "eigcheck"
+      }
+     ]
+    },
+    {
+     "title": "Nhìn bằng hình học",
+     "notes": [
+      "Tìm vectơ riêng bằng hình học"
+     ],
+     "cards": [
+      {
+       "h": "Chỉ cần vẽ hình",
+       "b": "Với phép biến đổi mô tả bằng hình học, hỏi: <b>vectơ nào vẫn nằm trên đường thẳng của nó sau khi biến đổi?</b> Hệ số co giãn là trị riêng. Ví dụ phép đối xứng qua đường $L$: vectơ vuông góc với $L$ bị lật ngược ⇒ trị riêng $-1$.",
+       "img": "ila-p241-1.png",
+       "src": "tr. 241",
+       "cap": "Đối xứng qua $L$: $v$ vuông góc với $L$ nên $Av$ cùng phương, cùng độ dài nhưng ngược chiều — trị riêng $-1$."
+      },
+      {
+       "h": "Bảng nhớ nhanh",
+       "b": "<table><tr><th>Phép biến đổi</th><th>Trị riêng</th></tr><tr><td>Đối xứng qua $L$</td><td>$1$ (trên $L$), $-1$ (trên $L^\\perp$)</td></tr><tr><td>Chiếu lên $L$</td><td>$1$ (trên $L$), $0$ (trên $L^\\perp$)</td></tr><tr><td>Co giãn hệ số $k$</td><td>$k$ (mọi vectơ)</td></tr><tr><td>Trượt $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$</td><td>$1$ (chỉ trục $x$)</td></tr><tr><td>Quay $90^\\circ$</td><td>không có trị riêng thực</td></tr></table>",
+       "img": "ila-p243-2.png",
+       "src": "tr. 240–246",
+       "cap": "Chiếu thẳng đứng lên trục $x$: $v$ nằm trên trục $y$ bị đưa về $0$, nên $v$ là vectơ riêng với trị riêng $0$."
+      }
+     ],
+     "example": {
+      "h": "Phép chiếu lên trục x",
+      "q": "$T$ chiếu mỗi vectơ thẳng đứng xuống trục $x$. Tìm trị riêng, vectơ riêng mà không cần tính.",
+      "steps": [
+       "Vectơ trên trục $x$ không bị di chuyển: $Av=v$ ⇒ trị riêng $1$.",
+       "Vectơ trên trục $y$ bị ép về $0$: $Av=0=0\\cdot v$ ⇒ trị riêng $0$.",
+       "Mọi vectơ khác bị kéo lệch hướng ⇒ không phải vectơ riêng."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Phép đối xứng qua một đường thẳng $L$ trong $\\mathbb{R}^2$ có các trị riêng:",
+       "o": [
+        "$1$ và $-1$",
+        "$1$ và $0$",
+        "chỉ $1$",
+        "không có"
+       ],
+       "a": 0,
+       "e": "Vectơ trên $L$ giữ nguyên (1), vectơ vuông góc $L$ bị lật (−1)."
+      },
+      {
+       "t": "mcq",
+       "q": "Phép quay $90^\\circ$ quanh gốc trong $\\mathbb{R}^2$:",
+       "o": [
+        "không có vectơ riêng thực",
+        "có trị riêng 1",
+        "có trị riêng −1",
+        "mọi vectơ đều là vectơ riêng"
+       ],
+       "a": 0,
+       "e": "Mọi $v\\ne0$ bị quay sang hướng khác. Trên $\\mathbb{C}$ nó có trị riêng $\\pm i$ (mục 5.5)."
+      },
+      {
+       "t": "tf",
+       "q": "Với phép co giãn hệ số $1{,}5$, mọi vectơ khác 0 đều là vectơ riêng.",
+       "a": true,
+       "e": "$Av=1{,}5\\,v$ với mọi $v$."
+      },
+      {
+       "t": "mcq",
+       "q": "Phép trượt $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ có vectơ riêng nằm ở:",
+       "o": [
+        "chỉ trên trục $x$",
+        "chỉ trên trục $y$",
+        "cả hai trục",
+        "không có"
+       ],
+       "a": 0,
+       "e": "$A(x,y)=(x+y,y)$: chỉ khi $y=0$ vectơ mới không bị đẩy lệch. Trị riêng 1."
+      },
+      {
+       "t": "tf",
+       "q": "Phép chiếu vuông góc lên một đường thẳng có trị riêng $0$.",
+       "a": true,
+       "e": "Vectơ vuông góc với đường thẳng bị ép về 0."
+      }
+     ]
+    },
+    {
+     "title": "Không gian riêng",
+     "notes": [
+      "Không gian riêng",
+      "Tìm cơ sở của không gian riêng",
+      "Định lý ma trận khả nghịch",
+      "Vectơ riêng ứng với trị riêng phân biệt độc lập tuyến tính"
+     ],
+     "cards": [
+      {
+       "h": "Giải một hệ thuần nhất",
+       "b": "$Av=\\lambda v \\iff (A-\\lambda I)v=0$. Vậy các vectơ riêng ứng với $\\lambda$ là nghiệm khác 0 của hệ thuần nhất. Tập nghiệm $$E_\\lambda=\\operatorname{Nul}(A-\\lambda I)$$ gọi là <b>không gian riêng</b>. $\\lambda$ là trị riêng $\\iff E_\\lambda\\neq\\{0\\}$.",
+       "src": "tr. 247–248"
+      },
+      {
+       "h": "Ba sự kiện đáng nhớ",
+       "b": "<ul><li>$\\dim E_\\lambda$ = số biến tự do của $(A-\\lambda I)v=0$.</li><li>$0$ là trị riêng $\\iff A$ <b>không</b> khả nghịch.</li><li>Vectơ riêng của các trị riêng <b>khác nhau</b> luôn độc lập tuyến tính ⇒ ma trận $n\\times n$ có tối đa $n$ trị riêng.</li></ul>",
+       "src": "tr. 246, 251"
+      }
+     ],
+     "example": {
+      "h": "Cơ sở của một không gian riêng",
+      "q": "$A=\\begin{pmatrix}2&-4\\\\-1&-1\\end{pmatrix}$. Tìm $E_3$.",
+      "steps": [
+       "$A-3I=\\begin{pmatrix}-1&-4\\\\-1&-4\\end{pmatrix}\\to\\begin{pmatrix}1&4\\\\0&0\\end{pmatrix}$.",
+       "$y$ tự do, $x=-4y$: $v=y\\begin{pmatrix}-4\\\\1\\end{pmatrix}$.",
+       "Cơ sở của $E_3$: $\\left\\{\\begin{pmatrix}-4\\\\1\\end{pmatrix}\\right\\}$ — một đường thẳng."
+      ]
+     },
+     "items": [
+      {
+       "t": "order",
+       "q": "Sắp xếp các bước tìm cơ sở của $E_\\lambda$",
+       "s": [
+        "Lập $A-\\lambda I$",
+        "Khử Gauss về dạng bậc thang rút gọn",
+        "Viết nghiệm dạng vectơ tham số",
+        "Lấy các vectơ gắn với biến tự do"
+       ],
+       "e": "Đây chính là cách tìm cơ sở của một không gian null."
+      },
+      {
+       "t": "tf",
+       "q": "Nếu $\\det(A-5I)\\neq0$ thì $5$ không phải trị riêng của $A$.",
+       "a": true,
+       "e": "$A-5I$ khả nghịch ⇒ $(A-5I)v=0$ chỉ có nghiệm $v=0$."
+      },
+      {
+       "t": "mcq",
+       "q": "$0$ là trị riêng của $A$ khi và chỉ khi:",
+       "o": [
+        "$A$ không khả nghịch",
+        "$A$ khả nghịch",
+        "$A=0$",
+        "$\\operatorname{Tr}A=0$"
+       ],
+       "a": 0,
+       "e": "$E_0=\\operatorname{Nul}(A)\\neq\\{0\\}\\iff A$ không khả nghịch (định lý ma trận khả nghịch)."
+      },
+      {
+       "t": "tf",
+       "q": "Ba vectơ riêng ứng với ba trị riêng khác nhau có thể phụ thuộc tuyến tính.",
+       "a": false,
+       "e": "Vectơ riêng của các trị riêng phân biệt luôn độc lập tuyến tính."
+      },
+      {
+       "t": "gen",
+       "g": "eigvec"
+      },
+      {
+       "t": "gen",
+       "g": "iseig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Đa thức đặc trưng",
+   "sub": "Mục 5.2 · tr. 252–260",
+   "color": "#d4391f",
+   "lessons": [
+    {
+     "title": "Tìm mọi trị riêng",
+     "notes": [
+      "Đa thức đặc trưng",
+      "Trị riêng là nghiệm của đa thức đặc trưng",
+      "Trị riêng của ma trận tam giác"
+     ],
+     "cards": [
+      {
+       "h": "Từ hệ tuyến tính sang phương trình đa thức",
+       "b": "$\\lambda$ là trị riêng $\\iff A-\\lambda I$ không khả nghịch $\\iff \\det(A-\\lambda I)=0$. Hàm $$f(\\lambda)=\\det(A-\\lambda I)$$ là một đa thức bậc $n$, gọi là <b>đa thức đặc trưng</b>. <b>Trị riêng = nghiệm của $f$.</b>",
+       "src": "tr. 252–253"
+      },
+      {
+       "h": "Ma trận tam giác: đọc ngay",
+       "b": "Nếu $A$ tam giác trên/dưới thì $f(\\lambda)=(a_{11}-\\lambda)\\cdots(a_{nn}-\\lambda)$, nên <b>trị riêng là các phần tử đường chéo</b>.<br><br>⚠ Nhưng đừng khử Gauss rồi đọc đường chéo: phép biến đổi hàng làm <b>thay đổi</b> trị riêng.",
+       "src": "tr. 257"
+      }
+     ],
+     "example": {
+      "h": "Ma trận quần thể thỏ",
+      "q": "$A=\\begin{pmatrix}0&6&8\\\\ \\tfrac12&0&0\\\\0&\\tfrac12&0\\end{pmatrix}$. Tìm trị riêng.",
+      "steps": [
+       "Khai triển theo cột 3: $f(\\lambda)=\\det(A-\\lambda I)=-\\lambda^3+3\\lambda+2$.",
+       "Thử $\\lambda=2$: $-8+6+2=0$ ✓. Chia: $f(\\lambda)=-(\\lambda-2)(\\lambda+1)^2$.",
+       "Trị riêng: $2$ và $-1$ (kép)."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Trị riêng của $\\begin{pmatrix}1&7&2\\\\0&\\pi&3\\\\0&0&0\\end{pmatrix}$ là:",
+       "o": [
+        "$1,\\ \\pi,\\ 0$",
+        "$1,\\ 7,\\ 2$",
+        "$0$ và $3$",
+        "không xác định được"
+       ],
+       "a": 0,
+       "e": "Ma trận tam giác trên: đọc đường chéo."
+      },
+      {
+       "t": "tf",
+       "q": "Khử Gauss một ma trận về dạng bậc thang không làm đổi trị riêng.",
+       "a": false,
+       "e": "Sai. Ví dụ $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ có trị riêng 0 và 2, dạng bậc thang $\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ có 1 và 0."
+      },
+      {
+       "t": "mcq",
+       "q": "Đa thức đặc trưng của ma trận $4\\times4$ có bậc:",
+       "o": [
+        "4",
+        "2",
+        "3",
+        "16"
+       ],
+       "a": 0,
+       "e": "$f(\\lambda)=\\det(A-\\lambda I)$ luôn có bậc $n$."
+      },
+      {
+       "t": "gen",
+       "g": "triang"
+      },
+      {
+       "t": "gen",
+       "g": "iseig"
+      }
+     ]
+    },
+    {
+     "title": "Mẹo nhanh cho ma trận 2×2",
+     "notes": [
+      "Vết của ma trận",
+      "Hệ số của đa thức đặc trưng",
+      "Đa thức đặc trưng của ma trận 2×2"
+     ],
+     "cards": [
+      {
+       "h": "Chỉ cần vết và định thức",
+       "b": "Với $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$: $$f(\\lambda)=\\lambda^2-\\operatorname{Tr}(A)\\lambda+\\det(A),$$ trong đó $\\operatorname{Tr}(A)=a+d$ (<b>vết</b> = tổng đường chéo). Trị riêng: $\\lambda=\\dfrac{\\operatorname{Tr}\\pm\\sqrt{\\operatorname{Tr}^2-4\\det}}{2}$.",
+       "src": "tr. 256–257"
+      },
+      {
+       "h": "Tổng quát cho n×n",
+       "b": "$f(\\lambda)=(-1)^n\\lambda^n+(-1)^{n-1}\\operatorname{Tr}(A)\\lambda^{n-1}+\\dots+\\det(A)$.<br>Hệ số tự do luôn là $\\det A$ (vì $f(0)=\\det A$).<br>Biệt thức $\\operatorname{Tr}^2-4\\det$: dương → 2 trị riêng thực; bằng 0 → kép; âm → cặp phức.",
+       "src": "tr. 256"
+      }
+     ],
+     "example": {
+      "h": "Áp dụng",
+      "q": "$A=\\begin{pmatrix}5&2\\\\2&1\\end{pmatrix}$.",
+      "steps": [
+       "$\\operatorname{Tr}A=6$, $\\det A=5-4=1$.",
+       "$f(\\lambda)=\\lambda^2-6\\lambda+1$.",
+       "$\\lambda=3\\pm2\\sqrt2$."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Hệ số tự do của $\\det(A-\\lambda I)$ luôn bằng:",
+       "o": [
+        "$\\det A$",
+        "$\\operatorname{Tr}A$",
+        "$1$",
+        "$(-1)^n$"
+       ],
+       "a": 0,
+       "e": "Thay $\\lambda=0$: $f(0)=\\det A$."
+      },
+      {
+       "t": "tf",
+       "q": "Nếu $\\operatorname{Tr}(A)^2-4\\det(A)<0$ (với $A$ thực $2\\times2$) thì $A$ không có trị riêng thực.",
+       "a": true,
+       "e": "Biệt thức âm ⇒ hai nghiệm phức liên hợp."
+      },
+      {
+       "t": "gen",
+       "g": "charpoly2"
+      },
+      {
+       "t": "gen",
+       "g": "eigvals2"
+      },
+      {
+       "t": "gen",
+       "g": "eigvals2"
+      }
+     ]
+    },
+    {
+     "title": "Ma trận cấp lớn",
+     "notes": [
+      "Tìm trị riêng của ma trận cấp lớn"
+     ],
+     "cards": [
+      {
+       "h": "Tìm một nghiệm rồi hạ bậc",
+       "b": "<ol><li>Khai triển khéo để $f$ đã có sẵn nhân tử — <b>đừng nhân bung</b>.</li><li>Không có hệ số tự do ⇒ đặt nhân tử $\\lambda$.</li><li><b>Định lý nghiệm hữu tỉ</b>: nếu $f$ có hệ số nguyên, mọi nghiệm hữu tỉ là ước của $\\det A$.</li><li>Có một nghiệm $\\lambda_1$ thì chia $f$ cho $(\\lambda-\\lambda_1)$.</li></ol>",
+       "src": "tr. 258–260"
+      }
+     ],
+     "example": {
+      "h": "Dùng định lý nghiệm hữu tỉ",
+      "q": "$A=\\begin{pmatrix}7&0&3\\\\-3&2&-3\\\\-3&0&-1\\end{pmatrix}$.",
+      "steps": [
+       "$f(\\lambda)=-\\lambda^3+8\\lambda^2-14\\lambda+4$, $\\det A=4$.",
+       "Thử ước của 4: $\\pm1,\\pm2,\\pm4$ → chỉ $f(2)=0$.",
+       "$f(\\lambda)=(\\lambda-2)(-\\lambda^2+6\\lambda-2)$ ⇒ $\\lambda=2,\\ 3\\pm\\sqrt7$."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "$f(\\lambda)=-\\lambda^3+8\\lambda^2-14\\lambda+4$. Các số nên thử đầu tiên theo định lý nghiệm hữu tỉ:",
+       "o": [
+        "$\\pm1,\\pm2,\\pm4$",
+        "$\\pm1,\\pm8,\\pm14$",
+        "$0,1,2,3$",
+        "$\\pm\\frac12,\\pm\\frac14$"
+       ],
+       "a": 0,
+       "e": "Ước nguyên của hệ số tự do det A = 4."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp chiến lược tìm trị riêng của ma trận 3×3",
+       "s": [
+        "Tính $f(\\lambda)=\\det(A-\\lambda I)$ bằng khai triển khéo",
+        "Tìm một nghiệm $\\lambda_1$ (ước của $\\det A$, nhân tử $\\lambda$…)",
+        "Chia $f(\\lambda)$ cho $\\lambda-\\lambda_1$",
+        "Giải phương trình bậc hai còn lại"
+       ],
+       "e": "Sau khi hạ bậc, ma trận 3×3 chỉ còn phương trình bậc hai."
+      },
+      {
+       "t": "tf",
+       "q": "Một phép đối xứng luôn có trị riêng $\\pm1$ — có thể dùng điều này để đoán nghiệm.",
+       "a": true,
+       "e": "Sách gợi ý dùng hình học của ma trận để đoán một trị riêng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Đồng dạng",
+   "sub": "Mục 5.3 · tr. 260–277",
+   "color": "#0f8b8d",
+   "lessons": [
+    {
+     "title": "Cùng một việc, khác hệ tọa độ",
+     "notes": [
+      "Ma trận đồng dạng",
+      "Ý nghĩa hình học của ma trận đồng dạng"
+     ],
+     "cards": [
+      {
+       "h": "Định nghĩa",
+       "b": "$A$ và $B$ <b>đồng dạng</b> nếu $A=CBC^{-1}$ với $C$ khả nghịch. Đây là quan hệ tương đương (phản xạ, đối xứng, bắc cầu).",
+       "src": "tr. 261–262"
+      },
+      {
+       "h": "Ý nghĩa hình học",
+       "b": "Để tính $Ax$: đổi sang tọa độ theo các cột của $C$ ($C^{-1}x$), nhân $B$, rồi đổi về ($C$). Vậy <b>$A$ làm đúng việc $B$ làm, nhưng trong hệ tọa độ gồm các cột của $C$</b>. Mục tiêu cả chương: tìm $B$ thật đơn giản (chéo hoặc quay-co giãn).",
+       "img": "ila-p266-1.png",
+       "src": "tr. 264–266",
+       "cap": "Tính $Ax$ trong tọa độ $\\mathcal{B}$: vectơ kết quả nằm ở vị trí $(-2,-1)$ trên lưới tọa độ $\\mathcal{B}$."
+      }
+     ],
+     "example": {
+      "h": "Đọc một phép đồng dạng",
+      "q": "$A=\\begin{pmatrix}1/2&3/2\\\\3/2&1/2\\end{pmatrix}=CBC^{-1}$, $B=\\begin{pmatrix}2&0\\\\0&-1\\end{pmatrix}$, $C=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$.",
+      "steps": [
+       "$B$ kéo dài trục $e_1$ gấp 2 và lật trục $e_2$.",
+       "Các cột của $C$: $v_1=(1,1)$, $v_2=(1,-1)$.",
+       "Vậy $A$ kéo dài phương $v_1$ gấp 2 và lật phương $v_2$."
+      ]
+     },
+     "items": [
+      {
+       "t": "tf",
+       "q": "Chỉ có $I_n$ đồng dạng với $I_n$.",
+       "a": true,
+       "e": "$CI_nC^{-1}=I_n$ với mọi $C$."
+      },
+      {
+       "t": "tf",
+       "q": "Hai ma trận tương đương hàng thì đồng dạng.",
+       "a": false,
+       "e": "Mọi ma trận khả nghịch tương đương hàng với $I_n$, nhưng chỉ $I_n$ đồng dạng với $I_n$."
+      },
+      {
+       "t": "mcq",
+       "q": "Nếu $A=CBC^{-1}$ thì $A^{10}$ bằng:",
+       "o": [
+        "$CB^{10}C^{-1}$",
+        "$C^{10}B^{10}C^{-10}$",
+        "$B^{10}$",
+        "$C^{-1}B^{10}C$"
+       ],
+       "a": 0,
+       "e": "Các cặp $C^{-1}C$ ở giữa triệt tiêu."
+      },
+      {
+       "t": "mcq",
+       "q": "Nếu $A=CBC^{-1}$, muốn tính $Ax$ theo $B$ ta làm:",
+       "o": [
+        "$C\\,(B\\,(C^{-1}x))$",
+        "$C^{-1}(B(Cx))$",
+        "$B(Cx)$",
+        "$C(Bx)$"
+       ],
+       "a": 0,
+       "e": "Đổi sang tọa độ cột của C, nhân B, đổi về."
+      }
+     ]
+    },
+    {
+     "title": "Đồng dạng giữ lại gì?",
+     "notes": [
+      "Ma trận đồng dạng có cùng trị riêng",
+      "Vectơ riêng của ma trận đồng dạng"
+     ],
+     "cards": [
+      {
+       "h": "Cùng đa thức đặc trưng",
+       "b": "$A-\\lambda I=C(B-\\lambda I)C^{-1}$ ⇒ $\\det(A-\\lambda I)=\\det(B-\\lambda I)$. Vậy ma trận đồng dạng có <b>cùng trị riêng, cùng vết, cùng định thức</b>, cùng bội đại số và bội hình học.<br>⚠ Chiều ngược lại <b>sai</b>: $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ và $I_2$ cùng đa thức đặc trưng nhưng không đồng dạng.",
+       "src": "tr. 274–275"
+      },
+      {
+       "h": "Vectơ riêng thì không giống nhau",
+       "b": "Nếu $A=CBC^{-1}$: $v$ là vectơ riêng của $B$ ⇒ $Cv$ là vectơ riêng của $A$ (cùng trị riêng). $C$ chuyển không gian riêng của $B$ sang của $A$.",
+       "src": "tr. 275–277"
+      }
+     ],
+     "example": {
+      "h": "Chứng minh không đồng dạng",
+      "q": "$\\begin{pmatrix}3&0\\\\0&-2\\end{pmatrix}$ và $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ có đồng dạng không?",
+      "steps": [
+       "Vết: $1$ so với $2$ — khác nhau.",
+       "Đồng dạng thì phải cùng vết ⇒ không đồng dạng."
+      ]
+     },
+     "items": [
+      {
+       "t": "tf",
+       "q": "Hai ma trận có cùng đa thức đặc trưng thì đồng dạng.",
+       "a": false,
+       "e": "Phản ví dụ: $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ và $I_2$."
+      },
+      {
+       "t": "mcq",
+       "q": "Nếu $A=CBC^{-1}$ và $Bv=4v$ thì vectơ riêng tương ứng của $A$ là:",
+       "o": [
+        "$Cv$",
+        "$C^{-1}v$",
+        "$v$",
+        "$4v$"
+       ],
+       "a": 0,
+       "e": "$A(Cv)=CBC^{-1}Cv=CBv=4Cv$."
+      },
+      {
+       "t": "mcq",
+       "q": "Đại lượng nào KHÔNG nhất thiết giống nhau ở hai ma trận đồng dạng?",
+       "o": [
+        "Vectơ riêng",
+        "Vết",
+        "Định thức",
+        "Trị riêng"
+       ],
+       "a": 0,
+       "e": "Vết, định thức, trị riêng giống nhau; vectơ riêng bị biến đổi bởi $C$."
+      },
+      {
+       "t": "gen",
+       "g": "similartr"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chéo hóa",
+   "sub": "Mục 5.4 · tr. 277–300",
+   "color": "#b5179e",
+   "lessons": [
+    {
+     "title": "Định lý chéo hóa",
+     "notes": [
+      "Ma trận chéo hóa được",
+      "Định lý chéo hóa",
+      "Quy trình chéo hóa ma trận"
+     ],
+     "cards": [
+      {
+       "h": "Đủ n vectơ riêng là chéo hóa được",
+       "b": "$A$ ($n\\times n$) chéo hóa được $\\iff$ có $n$ vectơ riêng độc lập tuyến tính $v_1,\\dots,v_n$. Khi đó $$A=CDC^{-1},\\ C=(v_1\\cdots v_n),\\ D=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n).$$ Hệ quả: <b>$n$ trị riêng phân biệt ⇒ chéo hóa được.</b>",
+       "src": "tr. 280"
+      },
+      {
+       "h": "Quy trình",
+       "b": "<ol><li>Tìm trị riêng (đa thức đặc trưng).</li><li>Tìm cơ sở mỗi không gian riêng.</li><li>Ít hơn $n$ vectơ ⇒ <b>không</b> chéo hóa được.</li><li>Đủ $n$ ⇒ xếp thành $C$, trị riêng tương ứng vào $D$ (đúng thứ tự).</li></ol>",
+       "img": "ila-p286-1.png",
+       "src": "tr. 285–286",
+       "cap": "Chiếu vuông góc lên đường thẳng $L$: $T(x)$ là điểm của $L$ gần $x$ nhất."
+      }
+     ],
+     "example": {
+      "h": "Chéo hóa ma trận 3×3",
+      "q": "$A=\\begin{pmatrix}4&-3&0\\\\2&-1&0\\\\1&-1&1\\end{pmatrix}$, $f(\\lambda)=-(\\lambda-1)^2(\\lambda-2)$.",
+      "steps": [
+       "$E_1$: mặt phẳng, cơ sở $(1,1,0),\\ (0,0,1)$.",
+       "$E_2$: đường thẳng, cơ sở $(3,2,1)$.",
+       "Đủ 3 vectơ: $C=\\begin{pmatrix}1&0&3\\\\1&0&2\\\\0&1&1\\end{pmatrix}$, $D=\\operatorname{diag}(1,1,2)$."
+      ]
+     },
+     "items": [
+      {
+       "t": "order",
+       "q": "Sắp xếp quy trình chéo hóa",
+       "s": [
+        "Tìm trị riêng qua đa thức đặc trưng",
+        "Tìm cơ sở của từng không gian riêng",
+        "Đếm: đủ $n$ vectơ chưa?",
+        "Xếp vectơ riêng vào $C$, trị riêng vào $D$"
+       ],
+       "e": "Nếu chưa đủ n vectơ thì dừng: không chéo hóa được."
+      },
+      {
+       "t": "tf",
+       "q": "Ma trận $3\\times3$ có 3 trị riêng phân biệt thì chéo hóa được.",
+       "a": true,
+       "e": "Ba vectơ riêng tương ứng tự động độc lập tuyến tính."
+      },
+      {
+       "t": "tf",
+       "q": "Ma trận chéo hóa được thì phải có $n$ trị riêng phân biệt.",
+       "a": false,
+       "e": "$I_n$ chéo hóa được nhưng chỉ có một trị riêng."
+      },
+      {
+       "t": "gen",
+       "g": "diagq"
+      },
+      {
+       "t": "gen",
+       "g": "diagq"
+      }
+     ]
+    },
+    {
+     "title": "Lũy thừa và động lực học",
+     "notes": [
+      "Tính lũy thừa ma trận qua chéo hóa",
+      "Động lực học của ma trận chéo hóa được"
+     ],
+     "cards": [
+      {
+       "h": "A^n = C D^n C^{-1}",
+       "b": "Nếu $A=CDC^{-1}$ thì $A^n=CD^nC^{-1}$, và $D^n$ chỉ cần lũy thừa từng phần tử đường chéo. Đây là chìa khóa để hiểu $v_t=A^tv_0$.",
+       "src": "tr. 279"
+      },
+      {
+       "h": "Mỗi phương riêng bị nhân λ mỗi bước",
+       "b": "$A^tx=c_1\\lambda_1^tv_1+\\dots+c_n\\lambda_n^tv_n$. Phương có $|\\lambda|>1$ bị đẩy ra xa, $|\\lambda|<1$ bị kéo về, $\\lambda=1$ đứng yên.",
+       "src": "tr. 289–292"
+      }
+     ],
+     "example": {
+      "h": "Công thức A^n",
+      "q": "$A=\\begin{pmatrix}1/2&3/2\\\\3/2&1/2\\end{pmatrix}=C\\begin{pmatrix}2&0\\\\0&-1\\end{pmatrix}C^{-1}$, $C=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$.",
+      "steps": [
+       "$D^n=\\begin{pmatrix}2^n&0\\\\0&(-1)^n\\end{pmatrix}$.",
+       "$A^n=CD^nC^{-1}=\\frac12\\begin{pmatrix}2^n+(-1)^n&2^n-(-1)^n\\\\2^n-(-1)^n&2^n+(-1)^n\\end{pmatrix}$."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "$A=CDC^{-1}$ với $D=\\operatorname{diag}(2,\\tfrac12)$. Khi nhân lặp $A$, điểm $x$ (tổng quát) sẽ:",
+       "o": [
+        "bị kéo về phía phương riêng của $2$",
+        "bị kéo về gốc",
+        "đứng yên",
+        "quay tròn"
+       ],
+       "a": 0,
+       "e": "Thành phần theo phương có |λ|=2 lớn dần, theo phương λ=1/2 tắt dần."
+      },
+      {
+       "t": "tf",
+       "q": "Nếu mọi trị riêng của ma trận chéo hóa được $A$ có $|\\lambda|<1$ thì $A^tx\\to0$ với mọi $x$.",
+       "a": true,
+       "e": "Mọi số hạng $c_i\\lambda_i^tv_i\\to0$."
+      },
+      {
+       "t": "gen",
+       "g": "power"
+      },
+      {
+       "t": "gen",
+       "g": "power"
+      }
+     ]
+    },
+    {
+     "title": "Khi nào không chéo hóa được?",
+     "notes": [
+      "Bội đại số và bội hình học",
+      "Bội hình học không vượt quá bội đại số",
+      "Định lý chéo hóa theo bội",
+      "Ma trận không chéo hóa được"
+     ],
+     "cards": [
+      {
+       "h": "Hai cách đếm một trị riêng",
+       "b": "<b>Bội đại số</b>: số lần $\\lambda$ là nghiệm của $f$. <b>Bội hình học</b>: $\\dim E_\\lambda$. Luôn có $$1\\le\\text{bội hình học}\\le\\text{bội đại số}.$$ $A$ chéo hóa được $\\iff$ không có nghiệm phức và mọi trị riêng có hai loại bội bằng nhau.",
+       "src": "tr. 293–295"
+      },
+      {
+       "h": "Hai thủ phạm",
+       "b": "<ul><li><b>Phép trượt</b> $\\begin{pmatrix}\\lambda&1\\\\0&\\lambda\\end{pmatrix}$: bội đại số 2, bội hình học 1.</li><li><b>Phép quay</b>: không có trị riêng thực.</li></ul>⚠ Chéo hóa được <b>không liên quan</b> khả nghịch: $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ khả nghịch nhưng không chéo hóa được.",
+       "src": "tr. 285–288"
+      }
+     ],
+     "example": {
+      "h": "Đếm bội",
+      "q": "$A=\\begin{pmatrix}1&1&0\\\\0&1&0\\\\0&0&2\\end{pmatrix}$.",
+      "steps": [
+       "$f(\\lambda)=-(\\lambda-1)^2(\\lambda-2)$: $\\lambda=1$ bội đại số 2.",
+       "$A-I=\\begin{pmatrix}0&1&0\\\\0&0&0\\\\0&0&1\\end{pmatrix}$ có 1 biến tự do ⇒ bội hình học 1.",
+       "1 < 2 ⇒ không chéo hóa được."
+      ]
+     },
+     "items": [
+      {
+       "t": "tf",
+       "q": "Ma trận khả nghịch thì chéo hóa được.",
+       "a": false,
+       "e": "Phản ví dụ $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$."
+      },
+      {
+       "t": "mcq",
+       "q": "Trị riêng có bội đại số 1 thì không gian riêng của nó là:",
+       "o": [
+        "một đường thẳng",
+        "một mặt phẳng",
+        "$\\{0\\}$",
+        "có thể bất kỳ"
+       ],
+       "a": 0,
+       "e": "1 ≤ bội hình học ≤ 1."
+      },
+      {
+       "t": "match",
+       "q": "Ghép ma trận với kết luận",
+       "p": [
+        [
+         "$\\begin{pmatrix}2&0\\\\0&2\\end{pmatrix}$",
+         "chéo hóa được"
+        ],
+        [
+         "$\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}$",
+         "không (thiếu vectơ riêng)"
+        ],
+        [
+         "$\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$",
+         "không (trị riêng phức)"
+        ],
+        [
+         "$\\begin{pmatrix}1&5\\\\0&3\\end{pmatrix}$",
+         "chéo hóa được (2 trị riêng phân biệt)"
+        ]
+       ],
+       "e": "Phân loại theo trị riêng và bội."
+      },
+      {
+       "t": "gen",
+       "g": "geommult"
+      },
+      {
+       "t": "gen",
+       "g": "geommult"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trị riêng phức",
+   "sub": "Mục 5.5 · tr. 300–322",
+   "color": "#e07a00",
+   "lessons": [
+    {
+     "title": "Trị riêng phức và mẹo 2×2",
+     "notes": [
+      "Trị riêng phức",
+      "Mẹo tìm vectơ riêng của ma trận 2×2"
+     ],
+     "cards": [
+      {
+       "h": "Luôn có đủ n trị riêng trên ℂ",
+       "b": "Mọi ma trận $n\\times n$ có đúng $n$ trị riêng phức (tính cả bội). Với ma trận <b>thực</b>: nếu $Av=\\lambda v$ thì $A\\bar v=\\bar\\lambda\\bar v$ — trị riêng và vectơ riêng đi theo <b>cặp liên hợp</b>.",
+       "src": "tr. 301–304"
+      },
+      {
+       "h": "Mẹo tìm vectơ riêng 2×2",
+       "b": "Nếu hàng đầu của $A-\\lambda I$ là $(z\\ \\ w)\\ne0$ thì $$v=\\begin{pmatrix}-w\\\\z\\end{pmatrix}$$ là vectơ riêng. Không cần khử, không cần chia số phức.",
+       "src": "tr. 304–305"
+      }
+     ],
+     "example": {
+      "h": "Áp dụng mẹo",
+      "q": "$A=\\begin{pmatrix}1&-1\\\\1&1\\end{pmatrix}$.",
+      "steps": [
+       "$f(\\lambda)=\\lambda^2-2\\lambda+2$ ⇒ $\\lambda=1\\pm i$.",
+       "$\\lambda=1+i$: hàng đầu $A-\\lambda I$ là $(-i\\ \\ -1)$ ⇒ $v=\\begin{pmatrix}1\\\\-i\\end{pmatrix}$.",
+       "Với $\\bar\\lambda=1-i$: $\\bar v=\\begin{pmatrix}1\\\\i\\end{pmatrix}$."
+      ]
+     },
+     "items": [
+      {
+       "t": "tf",
+       "q": "Ma trận thực có trị riêng $2+3i$ thì cũng có trị riêng $2-3i$.",
+       "a": true,
+       "e": "Đa thức đặc trưng có hệ số thực ⇒ nghiệm phức đi theo cặp liên hợp."
+      },
+      {
+       "t": "mcq",
+       "q": "Hàng đầu của $A-\\lambda I$ là $(3\\ \\ {-2})$. Một vectơ riêng là:",
+       "o": [
+        "$\\begin{pmatrix}2\\\\3\\end{pmatrix}$",
+        "$\\begin{pmatrix}3\\\\-2\\end{pmatrix}$",
+        "$\\begin{pmatrix}-2\\\\3\\end{pmatrix}$",
+        "$\\begin{pmatrix}3\\\\2\\end{pmatrix}$"
+       ],
+       "a": 0,
+       "e": "$(z,w)=(3,-2)$ ⇒ $(-w,z)=(2,3)$. Kiểm tra: $3\\cdot2-2\\cdot3=0$."
+      },
+      {
+       "t": "mcq",
+       "q": "Ma trận $3\\times3$ thực có một trị riêng phức không thực. Nó có bao nhiêu trị riêng thực?",
+       "o": [
+        "đúng 1",
+        "0",
+        "2",
+        "3"
+       ],
+       "a": 0,
+       "e": "Hai trị riêng là cặp liên hợp, trị riêng thứ ba phải thực."
+      },
+      {
+       "t": "gen",
+       "g": "complexeig"
+      }
+     ]
+    },
+    {
+     "title": "Quay và co giãn",
+     "notes": [
+      "Ma trận quay-co giãn",
+      "Định lý quay-co giãn",
+      "Động lực học của ma trận 2×2 có trị riêng phức",
+      "Phân loại ma trận 2×2 theo đồng dạng",
+      "Định lý chéo hóa khối"
+     ],
+     "cards": [
+      {
+       "h": "Ma trận quay-co giãn",
+       "b": "$\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}$ = quay góc $\\theta$ (góc của vectơ $(a,b)$) rồi co giãn hệ số $r=\\sqrt{a^2+b^2}$. Trị riêng $a\\pm bi$, $|\\lambda|=r$.<br>⚠ Đừng tính mù $\\arctan(b/a)$: sai khi $(a,b)$ ở góc phần tư II, III.",
+       "img": "ila-p307-2.png",
+       "src": "tr. 306–309",
+       "cap": "$\\begin{pmatrix}1&-1\\\\1&1\\end{pmatrix}$ quay $45^\\circ$ ngược chiều kim đồng hồ (góc của vectơ $(1,1)$) và co giãn hệ số $\\sqrt2$."
+      },
+      {
+       "h": "Mọi ma trận 2×2 có trị riêng phức đều như vậy",
+       "b": "Định lý quay-co giãn: $A=CBC^{-1}$ với $C=(\\operatorname{Re}v\\ \\ \\operatorname{Im}v)$ và $B=\\begin{pmatrix}\\operatorname{Re}\\lambda&\\operatorname{Im}\\lambda\\\\-\\operatorname{Im}\\lambda&\\operatorname{Re}\\lambda\\end{pmatrix}$. Lặp $A$: $|\\lambda|>1$ xoắn ốc ra, $|\\lambda|=1$ chạy trên elip, $|\\lambda|<1$ xoắn ốc vào.",
+       "src": "tr. 310–319"
+      }
+     ],
+     "example": {
+      "h": "Đọc một ma trận quay-co giãn",
+      "q": "$A=\\begin{pmatrix}-\\sqrt3&-1\\\\1&-\\sqrt3\\end{pmatrix}$.",
+      "steps": [
+       "$(a,b)=(-\\sqrt3,1)$ ở góc phần tư II.",
+       "$r=\\sqrt{3+1}=2$.",
+       "$\\theta=\\pi-\\frac{\\pi}{6}=\\frac{5\\pi}{6}$: quay $150^\\circ$ rồi co giãn 2."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "$\\begin{pmatrix}1&-1\\\\1&1\\end{pmatrix}$ quay một góc và co giãn hệ số:",
+       "o": [
+        "$45^\\circ$, $\\sqrt2$",
+        "$90^\\circ$, $2$",
+        "$45^\\circ$, $2$",
+        "$30^\\circ$, $\\sqrt2$"
+       ],
+       "a": 0,
+       "e": "$(a,b)=(1,1)$: góc $45^\\circ$, $r=\\sqrt2$."
+      },
+      {
+       "t": "mcq",
+       "q": "Ma trận $2\\times2$ có trị riêng $\\lambda=0{,}6+0{,}8i$. Khi nhân lặp, các điểm:",
+       "o": [
+        "chạy mãi trên một elip",
+        "xoắn ốc vào gốc",
+        "xoắn ốc ra xa",
+        "đứng yên"
+       ],
+       "a": 0,
+       "e": "$|\\lambda|=\\sqrt{0{,}36+0{,}64}=1$."
+      },
+      {
+       "t": "match",
+       "q": "Dạng chuẩn của ma trận 2×2 (theo đồng dạng)",
+       "p": [
+        [
+         "2 trị riêng thực khác nhau",
+         "$\\begin{pmatrix}\\lambda_1&0\\\\0&\\lambda_2\\end{pmatrix}$"
+        ],
+        [
+         "1 trị riêng, bội hình học 1",
+         "$\\begin{pmatrix}\\lambda&1\\\\0&\\lambda\\end{pmatrix}$"
+        ],
+        [
+         "1 trị riêng, bội hình học 2",
+         "$\\lambda I$"
+        ],
+        [
+         "không có trị riêng thực",
+         "quay-co giãn"
+        ]
+       ],
+       "e": "Bốn trường hợp phân loại ma trận 2×2."
+      },
+      {
+       "t": "gen",
+       "g": "rotscale"
+      },
+      {
+       "t": "gen",
+       "g": "complexeig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ma trận ngẫu nhiên",
+   "sub": "Mục 5.6 · tr. 322–338",
+   "color": "#1d7a3f",
+   "lessons": [
+    {
+     "title": "Xích Markov và trạng thái dừng",
+     "notes": [
+      "Phương trình sai phân",
+      "Ma trận ngẫu nhiên",
+      "Trị riêng của ma trận ngẫu nhiên",
+      "Vectơ trạng thái dừng"
+     ],
+     "cards": [
+      {
+       "h": "Phương trình sai phân",
+       "b": "$v_{t+1}=Av_t$ ⇒ $v_t=A^tv_0$: dáng điệu dài hạn là một bài toán trị riêng. Khi $A$ mô tả xác suất chuyển, $A$ là <b>ma trận ngẫu nhiên</b>: phần tử $\\ge0$, <b>mỗi cột</b> cộng bằng 1.",
+       "src": "tr. 323–326"
+      },
+      {
+       "h": "Trị riêng 1 và trạng thái dừng",
+       "b": "Ma trận ngẫu nhiên luôn có trị riêng $1$, và mọi trị riêng có $|\\lambda|\\le1$. <b>Trạng thái dừng</b> $w$: $Aw=w$, thành phần dương, tổng bằng 1 — một phân phối phần trăm không đổi.<br>⚠ Sách dùng quy ước <b>cột</b>; nhiều sách xác suất dùng quy ước hàng ($\\pi P=\\pi$).",
+       "src": "tr. 326–328"
+      }
+     ],
+     "example": {
+      "h": "Ví dụ ki-ốt cho thuê đĩa",
+      "q": "$A=\\begin{pmatrix}.3&.4&.5\\\\.3&.4&.3\\\\.4&.2&.2\\end{pmatrix}$. Tìm trạng thái dừng.",
+      "steps": [
+       "Giải $(A-I)v=0$: $v=(7,6,5)$.",
+       "Chia cho tổng $18$: $w=\\frac1{18}(7,6,5)\\approx(38{,}9\\%,\\ 33{,}3\\%,\\ 27{,}8\\%)$.",
+       "Về lâu dài đĩa phân bố theo tỉ lệ này, bất kể ban đầu."
+      ]
+     },
+     "items": [
+      {
+       "t": "tf",
+       "q": "Mọi ma trận ngẫu nhiên đều có trị riêng $1$.",
+       "a": true,
+       "e": "$A^\\top(1,\\dots,1)=(1,\\dots,1)$, và $A$, $A^\\top$ cùng đa thức đặc trưng."
+      },
+      {
+       "t": "tf",
+       "q": "Nhân với ma trận ngẫu nhiên có thể làm thay đổi tổng các thành phần của vectơ.",
+       "a": false,
+       "e": "Các cột cộng bằng 1 ⇒ tổng được bảo toàn."
+      },
+      {
+       "t": "gen",
+       "g": "stochq"
+      },
+      {
+       "t": "gen",
+       "g": "steady"
+      },
+      {
+       "t": "gen",
+       "g": "steady"
+      }
+     ]
+    },
+    {
+     "title": "Perron–Frobenius và PageRank",
+     "notes": [
+      "Định lý Perron-Frobenius",
+      "Tìm vectơ trạng thái dừng",
+      "Thuật toán PageRank",
+      "Ma trận Google"
+     ],
+     "cards": [
+      {
+       "h": "Perron–Frobenius",
+       "b": "Ma trận ngẫu nhiên <b>dương</b> có duy nhất một trạng thái dừng $w$, và với mọi $v_0$ có tổng thành phần $c$: $A^tv_0\\to cw$. Mọi vectơ bị “hút” vào đường thẳng $E_1$. Tính gần đúng: nhân lặp $A$ lên một vectơ xác suất.",
+       "src": "tr. 327–332"
+      },
+      {
+       "h": "25 tỷ đô của một vectơ riêng",
+       "b": "PageRank: mỗi trang chia đều tầm quan trọng cho các trang nó liên kết tới. Vectơ hạng là vectơ riêng trị riêng 1 của <b>ma trận tầm quan trọng</b>. Để Perron–Frobenius áp dụng được, Google dùng $$M=(1-p)A'+pB,\\ p\\approx0{,}15,$$ với $B$ toàn $1/n$ — một ma trận ngẫu nhiên dương.",
+       "img": "ila-p334-1.png",
+       "src": "tr. 332–336",
+       "cap": "Internet rời rạc: các cụm trang không nối với nhau, nên có nhiều hơn một vectơ hạng."
+      }
+     ],
+     "example": {
+      "h": "Hội tụ về trạng thái dừng",
+      "q": "$A=\\begin{pmatrix}3/4&1/4\\\\1/4&3/4\\end{pmatrix}$, $v_0=(1,0)$.",
+      "steps": [
+       "Trị riêng $1$ và $\\frac12$; $w=(\\frac12,\\frac12)$.",
+       "$v_1=(0{,}75;\\ 0{,}25)$, $v_2=(0{,}625;\\ 0{,}375)$, …",
+       "$v_t\\to(0{,}5;\\ 0{,}5)$ vì thành phần theo trị riêng $\\frac12$ tắt dần."
+      ]
+     },
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Vì sao Google không dùng trực tiếp ma trận tầm quan trọng?",
+       "o": [
+        "Có thể không có hoặc có nhiều vectơ hạng",
+        "Vì nó quá lớn",
+        "Vì nó không vuông",
+        "Vì có trị riêng âm"
+       ],
+       "a": 0,
+       "e": "Trang không có liên kết ra làm mất trị riêng 1; mạng rời rạc cho nhiều vectơ hạng."
+      },
+      {
+       "t": "tf",
+       "q": "Theo Perron–Frobenius, trạng thái dừng không phụ thuộc phân phối ban đầu.",
+       "a": true,
+       "e": "Mọi $v_0$ (tổng c) đều hội tụ về $cw$."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp cách xấp xỉ trạng thái dừng bằng máy",
+       "s": [
+        "Chọn $v_0$ có tổng thành phần bằng 1",
+        "Tính $v_1=Av_0$",
+        "Tính $v_2=Av_1$, $v_3=Av_2$, …",
+        "Dừng khi $v_t$ gần như không đổi"
+       ],
+       "e": "Phương pháp lũy thừa — cách tính PageRank thực tế."
+      },
+      {
+       "t": "gen",
+       "g": "steady"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

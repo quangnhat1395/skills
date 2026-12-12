@@ -1,0 +1,90 @@
+% =====================================================================
+%  CHƯƠNG MẪU — minh họa đủ các môi trường. Thay toàn bộ nội dung khi soạn thật.
+%  Quy ước nhãn: dn:, dl:, ct:, vd:, btm:, bt:  + chương + tên ngắn không dấu
+% =====================================================================
+\chapter{Ma trận}\label{ch:matran}
+
+\section{Ma trận và phép nhân ma trận}\label{sec:nhanmatran}
+\muctieu{CLO1}{Câu 1 (tính toán ma trận)}
+
+\TomTatLyThuyet
+
+\begin{dinhnghia}[label=dn:1-matran]{}
+Một \emph{ma trận cỡ $m\times n$} trên $\R$ là một bảng số gồm $m$ hàng và $n$ cột,
+ký hiệu $A=(a_{ij})_{m\times n}$, trong đó $a_{ij}$ là phần tử ở hàng $i$, cột $j$.
+\end{dinhnghia}
+
+\begin{dinhnghia}[label=dn:1-tich]{Tích hai ma trận}
+Cho $A=(a_{ij})_{m\times n}$ và $B=(b_{jk})_{n\times p}$. Tích $AB=(c_{ik})_{m\times p}$ với
+\vspace{1.2em}
+\begin{equation*}
+  \eqnmarkbox[lnBlue]{c}{c_{ik}}=\sum_{j=1}^{n} \eqnmarkbox[lnGreen]{a}{a_{ij}}\,\eqnmarkbox[lnOrange]{b}{b_{jk}},
+  \qquad i=1,\dots,m,\ k=1,\dots,p.
+\end{equation*}
+\annotate[yshift=0.8em]{above,right}{c}{phần tử hàng $i$, cột $k$ của $AB$}
+\annotate[yshift=-0.8em]{below,left}{a}{hàng $i$ của $A$}
+\annotate[yshift=-0.8em]{below,right}{b}{cột $k$ của $B$}
+\vspace{1.2em}
+\end{dinhnghia}
+
+\begin{dinhly}[label=dl:1-tinhchat]{Tính chất phép nhân}
+Với các ma trận có cỡ phù hợp: $(AB)C=A(BC)$, $A(B+C)=AB+AC$ và $(AB)^{T}=B^{T}A^{T}$.
+\end{dinhly}
+
+\begin{chuy}
+Phép nhân ma trận nói chung \emph{không giao hoán}: có thể $AB\neq BA$ (xem \cref{vd:1-khonggiaohoan}).
+\end{chuy}
+
+\begin{ghinho}
+\begin{itemize}
+  \item $AB$ xác định khi và chỉ khi số cột của $A$ bằng số hàng của $B$.
+  \item Phần tử $c_{ik}$ = hàng $i$ của $A$ ``nhân vô hướng'' với cột $k$ của $B$.
+\end{itemize}
+\end{ghinho}
+
+\PhanViDu
+
+\begin{vidu}[label=vd:1-khonggiaohoan]
+Cho $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Khi đó
+\[
+AB=\begin{pmatrix}2&1\\4&3\end{pmatrix},\qquad
+BA=\begin{pmatrix}3&4\\1&2\end{pmatrix},
+\]
+nên $AB\neq BA$.
+\end{vidu}
+
+\PhanBaiTapMau
+
+\begin{baitapmau}[label=btm:1-luythua]
+Cho $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Tính $A^{n}$ với $n\in\N^{*}$.
+\begin{phantich}
+Tính thử $A^2, A^3$ để dự đoán công thức, sau đó chứng minh bằng quy nạp.
+\end{phantich}
+\begin{loigiai}
+Ta có $A^{2}=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $A^{3}=\begin{pmatrix}1&3\\0&1\end{pmatrix}$.
+Dự đoán $A^{n}=\begin{pmatrix}1&n\\0&1\end{pmatrix}$. Giả sử đúng với $n$, khi đó
+\[
+A^{n+1}=A^{n}A=\begin{pmatrix}1&n\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}
+=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}.
+\]
+Vậy $A^{n}=\begin{pmatrix}1&n\\0&1\end{pmatrix}$ với mọi $n\ge 1$.
+\end{loigiai}
+\end{baitapmau}
+
+\PhanBaiTapTuLuyen
+
+\baitap[1]{bt:1-tich}
+Cho $A=\begin{pmatrix}2&-1\\0&3\end{pmatrix}$, $B=\begin{pmatrix}1&4\\2&1\end{pmatrix}$. Tính $AB$.
+
+\baitap[2]{bt:1-chuyenvi}
+Chứng minh $(AB)^{T}=B^{T}A^{T}$ với $A$ cỡ $m\times n$, $B$ cỡ $n\times p$.
+
+\baitap[3]{bt:1-giaohoan}
+Tìm mọi ma trận $X$ cỡ $2\times 2$ thỏa $XA=AX$, với $A$ như trong \cref{btm:1-luythua}.
+
+% ---------------------------------------------------------------------
+\begin{dapanchuong}
+\dapan{bt:1-tich}{$AB=\begin{pmatrix}0&7\\6&3\end{pmatrix}$.}
+\dapan{bt:1-chuyenvi}{Gợi ý: so sánh phần tử hàng $k$, cột $i$ của hai vế; cả hai đều bằng $\sum_{j} a_{ij}b_{jk}$.}
+\dapan{bt:1-giaohoan}{$X=\begin{pmatrix}a&b\\0&a\end{pmatrix}$ với $a,b\in\R$ tùy ý.}
+\end{dapanchuong}

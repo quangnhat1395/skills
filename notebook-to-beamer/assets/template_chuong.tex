@@ -1,0 +1,139 @@
+% =====================================================================
+%  MAU SLIDE UEL -- Khoa Toan Kinh te
+%  Giu nguyen phan preamble goc; chi bo sung goi cho code + annotate.
+%  Thay cac cho danh dau <<< ... >>>
+% =====================================================================
+\documentclass[11pt]{beamer}
+\usepackage[utf8]{vietnam}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usetheme{Madrid}
+%\usecolortheme{beaver}
+\usepackage{textpos}
+
+% ---------- BO SUNG cho notebook -> slide ----------
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{annotate-equations}   % CHI dung cho CONG THUC TOAN (khong dung cho code)
+\usepackage{booktabs}             % bang dep (ket qua dataframe)
+
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{220,220,220}
+\definecolor{codekw}{RGB}{0,0,180}
+\definecolor{codestr}{RGB}{163,21,21}
+\definecolor{codecom}{RGB}{0,128,0}
+\definecolor{outbg}{RGB}{240,240,240}
+\definecolor{uelblue}{RGB}{0,124,204}
+
+\lstdefinestyle{pycode}{
+	language=Python,
+	basicstyle=\ttfamily\footnotesize,
+	keywordstyle=\color{codekw}\bfseries,
+	stringstyle=\color{codestr},
+	commentstyle=\color{codecom}\itshape,
+	backgroundcolor=\color{codebg},
+	frame=single,
+	rulecolor=\color{codeframe},
+	numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+	showstringspaces=false,
+	breaklines=true, breakatwhitespace=true,
+	columns=fullflexible, keepspaces=true,
+	extendedchars=true,
+	tabsize=4,
+	escapeinside={(*}{*)},          % cho phep chen \cnum{...} / \chl{...} ngay trong code
+	aboveskip=4pt, belowskip=4pt,
+}
+% Ket qua chay (stdout) -- khong tu mau, khong so dong
+\lstdefinestyle{pyout}{
+	basicstyle=\ttfamily\scriptsize,
+	backgroundcolor=\color{outbg},
+	frame=single, rulecolor=\color{codeframe},
+	numbers=none, breaklines=true, columns=fullflexible,
+	extendedchars=true,
+	aboveskip=2pt, belowskip=2pt,
+}
+\lstset{style=pycode}
+\newcommand{\codeout}[1]{\lstinputlisting[style=pyout]{#1}}
+
+% Chieu cao vung highlight cua annotate-equations (chi anh huong CONG THUC)
+\renewcommand{\eqnhighlightheight}{\mathstrut}
+\renewcommand{\eqnannotationfont}{\sffamily\scriptsize}
+
+% ---------- CHU GIAI CODE (khong dung annotate-equations) ----------
+% \cnum{1} : the so nho dat trong code qua escapeinside, vi du:
+%            for i in range(10):(*\cnum{1}*)
+% \chl{...}: to nen mot doan code can nhan manh
+% chugiai  : danh sach giai thich ben duoi khoi code, nhan la \cnum{...}
+\newcommand{\cnum}[1]{{\setlength{\fboxsep}{1.5pt}%
+		\colorbox{uelblue}{\textcolor{white}{\scriptsize\bfseries #1}}}}
+\newcommand{\chl}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow!35}{#1}}}
+\newenvironment{chugiai}%
+{\vspace{2pt}\footnotesize\begin{itemize}\setlength{\itemsep}{1pt}}%
+{\end{itemize}}
+% ---------- HET PHAN BO SUNG ----------
+
+\makeatother
+\setbeamertemplate{footline}
+{
+	\leavevmode%
+	\hbox{%
+		\begin{beamercolorbox}[wd=.4\paperwidth,ht=2.75ex,dp=1ex,center]{author in head/foot}%
+			\usebeamerfont{author in head/foot}\insertshortauthor
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.5\paperwidth,ht=2.75ex,dp=1ex,center]{title in head/foot}%
+			\usebeamerfont{title in head/foot}\insertshorttitle
+		\end{beamercolorbox}%
+		\begin{beamercolorbox}[wd=.1\paperwidth,ht=2.75ex,dp=1ex,center]{date in head/foot}%
+			\insertframenumber{} / \inserttotalframenumber\hspace*{1ex}
+	\end{beamercolorbox}}%
+	\vskip0pt%
+}
+\makeatletter
+\begin{document}
+	\title{<<<TEN HOC PHAN>>>}%Thay ten bai giang o day
+	\author[{\small U}NITY - {\small E}XCELLENCE - {\small L}EADERSHIP]{\includegraphics[height=2cm,width=2cm]{UEL}}%Thay ten tac gia o day
+	\subtitle{Chương <<<N>>>: <<<TEN CHUONG>>>}
+	%\logo{UEL}
+	\institute{Khoa Toán Kinh tế}
+	%\date{}
+	\subject{}
+	\setbeamercovered{transparent}
+	\setbeamertemplate{navigation symbols}{}
+	\begin{frame}[plain]
+		\maketitle
+	\end{frame}
+
+	\addtobeamertemplate{frametitle}{}{%
+		\begin{textblock*}{10mm}(.95\textwidth,-1cm)
+			\includegraphics[height=1cm,width=1cm]{UEL}
+	\end{textblock*}}
+
+	\begin{frame}{Nội dung}
+		\tableofcontents
+	\end{frame}
+
+% <<<NOI DUNG CAC SECTION CHEN VAO DAY>>>
+
+	\begin{frame}{}%Slide cuối
+		\begin{center}
+			\includegraphics[height=2cm,width=2cm]{UEL}\\
+			\vspace{0.5cm}
+			{\Large \textbf{CẢM ƠN!}}\\
+			\vspace{0.2CM}
+			{\Large \textbf{THANK YOU!}}\\
+			\noindent\rule{6cm}{0.4pt}\\
+			{\color{red} \textbf{028 37244555}}\hspace{0.25cm} \url{www.uel.edu.vn}\\
+			\vspace{0.25cm}
+			{\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}\\
+			\textbf{TRƯỜNG ĐẠI HỌC KINH TẾ - LUẬT}\\
+			Số 669, đường Quốc lộ 1, khu phố 3, phường Linh Xuân,\\
+			quận Thủ Đức, Thành phố Hồ Chí Minh.
+
+		\end{center}
+
+	\end{frame}
+\end{document}

@@ -1,0 +1,229 @@
+% =====================================================================
+%  lecturenote.sty — Gói định dạng lecture note Toán đại học (XeLaTeX)
+%  Cấu trúc mỗi mục: Tóm tắt lý thuyết → Ví dụ → Bài tập mẫu → Bài tập tự luyện
+%  Đáp án bài tập tự luyện đặt ở cuối mỗi chương (môi trường dapanchuong).
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lecturenote}[2026/10/17 Lecture note Toan dai hoc]
+
+% ---------- Ngôn ngữ & phông (XeLaTeX) ----------
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+
+% ---------- Toán ----------
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{bm}
+
+% ---------- Trang & bố cục ----------
+\RequirePackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm,headheight=14pt]{geometry}
+\RequirePackage{setspace}\setstretch{1.15}
+\RequirePackage{parskip}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\RequirePackage{booktabs,array,tabularx,longtable,multirow}
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\RequirePackage{pgfplots}\pgfplotsset{compat=1.17}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+
+% ---------- Chú giải công thức (annotate-equations, kèm sẵn trong thư mục) ----------
+% Dùng cho công thức then chốt ở phần Tóm tắt lý thuyết: \eqnmarkbox[màu]{nút}{biểu thức}
+% rồi \annotate[yshift=..]{above|below,left|right}{nút}{chú thích}. Cần biên dịch 2 lần.
+\RequirePackage{annotate-equations}
+\renewcommand{\eqnannotationfont}{\sffamily\footnotesize}
+
+% ---------- Màu chủ đạo ----------
+\definecolor{lnBlue}{HTML}{1F4E79}
+\definecolor{lnGreen}{HTML}{2E7D32}
+\definecolor{lnOrange}{HTML}{B85C00}
+\definecolor{lnGray}{HTML}{5F6368}
+\definecolor{lnPurple}{HTML}{5E35B1}
+
+% ---------- Tiêu đề chương/mục ----------
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{lnBlue}}
+  {\LARGE\chaptertitlename\ \thechapter}{8pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{lnBlue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{lnBlue!85!black}}{\thesubsection}{0.8em}{}
+
+% Tiêu đề cho 4 phần cố định của mỗi mục (không đánh số, có vào mục lục ở mức thấp)
+\newcommand{\phan}[1]{%
+  \par\addvspace{10pt}\Needspace{8\baselineskip}%
+  {\noindent\sffamily\bfseries\color{lnGray}\large #1\par}%
+  \nopagebreak\vspace{2pt}{\color{lnGray!40}\hrule height 0.6pt}\nopagebreak\vspace{6pt}}
+\newcommand{\TomTatLyThuyet}{\phan{Tóm tắt lý thuyết}}
+\newcommand{\PhanViDu}{\phan{Ví dụ}}
+\newcommand{\PhanBaiTapMau}{\phan{Bài tập mẫu}}
+\newcommand{\PhanBaiTapTuLuyen}{\phan{Bài tập tự luyện}}
+
+% ---------- Header/footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{lnGray}\leftmark}
+\fancyhead[R]{\small\sffamily\color{lnGray}\LNshorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\LNshorttitle}{}
+\newcommand{\setshorttitle}[1]{\renewcommand{\LNshorttitle}{#1}}
+
+% ---------- Hộp màu ----------
+\RequirePackage[most]{tcolorbox}
+\tcbset{
+  lnbase/.style={enhanced, breakable, arc=2pt, boxrule=0.6pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=10pt, after skip=10pt,   % khoảng cách giữa các khối
+    fonttitle=\sffamily\bfseries}
+}
+
+% Số hiệu dạng <chương>.<số>
+\newcommand{\LNnum}[1]{\thechapter.\arabic{#1}}
+
+% Bộ đếm chung cho định nghĩa/định lý/... theo chương
+\newcounter{lnthm}[chapter]
+\renewcommand{\thelnthm}{\thechapter.\arabic{lnthm}}
+
+% Mẫu tạo hộp lý thuyết: \LNtheorybox{tên-môi-trường}{Nhãn hiển thị}{màu}
+\newcommand{\LNtheorybox}[3]{%
+  \newtcolorbox[use counter=lnthm, number format=\LNnum]{#1}[2][]{%
+    lnbase, colback=#3!4, colframe=#3, coltitle=white, label type=#1,
+    title={#2~\thetcbcounter\ifx\relax##2\relax\else\ (##2)\fi}, ##1}}
+\LNtheorybox{dinhnghia}{Định nghĩa}{lnBlue}
+\LNtheorybox{dinhly}{Định lý}{lnPurple}
+\LNtheorybox{menhde}{Mệnh đề}{lnPurple}
+\LNtheorybox{hequa}{Hệ quả}{lnPurple}
+\LNtheorybox{bode}{Bổ đề}{lnPurple}
+\LNtheorybox{congthuc}{Công thức}{lnBlue}
+% Cách dùng: \begin{dinhly}[label=dl:ten]{Tên tùy chọn} ... \end{dinhly}
+% (tham số thứ 2 bắt buộc, để trống {} nếu không có tên)
+
+% Chú ý / nhận xét — không đánh số
+\newtcolorbox{chuy}[1][]{lnbase, colback=lnOrange!5, colframe=lnOrange!70,
+  boxrule=0pt, leftrule=3pt, sharp corners, title={Chú ý}, coltitle=lnOrange,
+  colbacktitle=lnOrange!5, attach title to upper={\ \ }, #1}
+
+% Tóm tắt nhanh / ghi nhớ (cuối phần lý thuyết)
+\newtcolorbox{ghinho}[1][]{lnbase, colback=lnBlue!3, colframe=lnBlue!50,
+  title={Ghi nhớ}, coltitle=lnBlue, colbacktitle=lnBlue!10, #1}
+
+% Ví dụ — đánh số theo chương
+\newcounter{lnvidu}[chapter]
+\renewcommand{\thelnvidu}{\thechapter.\arabic{lnvidu}}
+\newtcolorbox[use counter=lnvidu, number format=\LNnum]{vidu}[1][]{lnbase,
+  colback=white, colframe=lnGreen!60, boxrule=0.5pt,
+  title={Ví dụ~\thetcbcounter}, coltitle=lnGreen!70!black, colbacktitle=lnGreen!8, #1}
+
+% Bài tập mẫu — có lời giải chi tiết
+\newcounter{lnbtm}[chapter]
+\renewcommand{\thelnbtm}{\thechapter.\arabic{lnbtm}}
+\newtcolorbox[use counter=lnbtm, number format=\LNnum]{baitapmau}[1][]{lnbase,
+  colback=lnPurple!3, colframe=lnPurple!60,
+  title={Bài tập mẫu~\thetcbcounter}, coltitle=white, #1}
+\newenvironment{loigiai}{\par\smallskip\noindent{\sffamily\bfseries\color{lnPurple}Lời giải.}\ }{\hfill$\square$\par}
+\newenvironment{phantich}{\par\noindent{\sffamily\bfseries\color{lnGray}Phân tích.}\ \itshape}{\par}
+
+% Bài tập tự luyện — đánh số theo chương, mức độ 1–3 sao
+\newcounter{lnbt}[chapter]
+\renewcommand{\thelnbt}{\thechapter.\arabic{lnbt}}
+\newcommand{\mucdo}[1]{\ifcase#1\or\textcolor{lnOrange}{$\star$}\or\textcolor{lnOrange}{$\star\star$}\or\textcolor{lnOrange}{$\star\star\star$}\fi}
+% \baitap[mức độ 1-3]{nhãn}  — nhãn dạng bt:chuong-ten
+\newcommand{\baitap}[2][1]{%
+  \par\addvspace{6pt}\refstepcounter{lnbt}\label{#2}%
+  \noindent{\sffamily\bfseries\color{lnBlue}Bài \thelnbt}\ \mucdo{#1}\ }
+
+% Đáp án cuối chương
+\newenvironment{dapanchuong}{%
+  \section*{Đáp án bài tập tự luyện}%
+  \addcontentsline{toc}{section}{Đáp án bài tập tự luyện}%
+  \small}{\normalsize}
+% \dapan{nhãn}{nội dung}
+\newcommand{\dapan}[2]{%
+  \par\addvspace{4pt}\noindent{\sffamily\bfseries Bài~\ref{#1}.}\ #2\par}
+
+% Kết nối đề cương: ghi CLO / dạng đề thi đầu mỗi mục
+\newcommand{\muctieu}[2]{%
+  \noindent{\small\sffamily\color{lnGray}\textbf{Chuẩn đầu ra:} #1\quad\textbf{Dạng đề thi:} #2}\par\smallskip}
+
+% ---------- Liên kết & tham chiếu ----------
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+% cleveref không nhận diện tiếng Việt của polyglossia → khai báo ngôn ngữ thủ công
+\def\cref@language{vietnamese}
+\ifcsname extrasvietnamese\endcsname\else\expandafter\def\csname extrasvietnamese\endcsname{}\fi
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+\crefname{dinhnghia}{định nghĩa}{định nghĩa}\Crefname{dinhnghia}{Định nghĩa}{Định nghĩa}
+\crefname{dinhly}{định lý}{định lý}\Crefname{dinhly}{Định lý}{Định lý}
+\crefname{menhde}{mệnh đề}{mệnh đề}\Crefname{menhde}{Mệnh đề}{Mệnh đề}
+\crefname{hequa}{hệ quả}{hệ quả}\Crefname{hequa}{Hệ quả}{Hệ quả}
+\crefname{bode}{bổ đề}{bổ đề}\Crefname{bode}{Bổ đề}{Bổ đề}
+\crefname{congthuc}{công thức}{công thức}\Crefname{congthuc}{Công thức}{Công thức}
+\crefname{lnvidu}{ví dụ}{ví dụ}\Crefname{lnvidu}{Ví dụ}{Ví dụ}
+\crefname{lnbtm}{bài tập mẫu}{bài tập mẫu}\Crefname{lnbtm}{Bài tập mẫu}{Bài tập mẫu}
+\crefname{chapter}{chương}{chương}\Crefname{chapter}{Chương}{Chương}
+\crefname{section}{mục}{mục}\Crefname{section}{Mục}{Mục}
+\crefname{equation}{}{}\Crefname{equation}{}{}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{lnbt}{bài}{bài}
+\Crefname{lnbt}{Bài}{Bài}
+\crefname{figure}{hình}{hình}\Crefname{figure}{Hình}{Hình}
+\crefname{table}{bảng}{bảng}\Crefname{table}{Bảng}{Bảng}
+% Liên từ khi tham chiếu nhiều đối tượng (\cref{a,b}) — cleveref không có sẵn cho tiếng Việt
+\newcommand{\crefrangeconjunction}{ đến~}
+\newcommand{\crefpairconjunction}{ và~}
+\newcommand{\crefmiddleconjunction}{, }
+\newcommand{\creflastconjunction}{ và~}
+\newcommand{\crefpairgroupconjunction}{ và~}
+\newcommand{\crefmiddlegroupconjunction}{, }
+\newcommand{\creflastgroupconjunction}{ và~}
+
+% ---------- Ký hiệu thường dùng ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+% ---------- Phương án trắc nghiệm ----------
+% \begin{phuongan} \item ... \item ... \end{phuongan}  → (A) (B) (C) (D)
+\newenvironment{phuongan}{\begin{enumerate}[label=(\Alph*),itemsep=0pt,parsep=0pt,topsep=2pt,leftmargin=2.2em]}{\end{enumerate}}
+\newcommand{\TN}{\textsf{\small[TN]}\ }   % nhãn câu trắc nghiệm
+
+% ---------- Khung mã lệnh (Python / Stata) ----------
+\tcbuselibrary{listings}
+\lstdefinelanguage{Stata}{
+  morekeywords={use,webuse,import,export,excel,delimited,encode,gen,generate,replace,
+    xtset,xtdescribe,xtsum,xtline,xttab,xtreg,reg,regress,test,testparm,predict,
+    summarize,sum,list,tab,tabulate,by,bysort,egen,mean,scatter,twoway,lfit,
+    estimates,store,table,drop,keep,if,in,vce,cluster,robust,clear,describe},
+  sensitive=true, morecomment=[l]{//}, morecomment=[l]{*}, morestring=[b]"}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  keywordstyle=\color{lnBlue}, commentstyle=\color{lnGray}\itshape,
+  stringstyle=\color{lnOrange}, showstringspaces=false, breaklines=true,
+  upquote=true, extendedchars=true}
+\newtcblisting{pycode}[1][]{lnbase, listing only, colback=lnGreen!3, colframe=lnGreen!50,
+  boxrule=0.5pt, title={Python}, coltitle=lnGreen!60!black, colbacktitle=lnGreen!10,
+  listing options={language=Python}, #1}
+\newtcblisting{statacode}[1][]{lnbase, listing only, colback=lnBlue!3, colframe=lnBlue!40,
+  boxrule=0.5pt, title={Stata}, coltitle=lnBlue, colbacktitle=lnBlue!8,
+  listing options={language=Stata}, #1}
+
+\endinput

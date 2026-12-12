@@ -1,0 +1,25 @@
+# Thay SLUG bằng slug của sách (ví dụ xstk-ross), rồi đặt file vào Sách/<Tên sách>/
+filters:
+  and:
+    - 'file.hasTag("sach/SLUG")'
+    - 'file.hasProperty("loai")'
+views:
+  - type: table
+    name: "Tất cả kiến thức"
+    groupBy:
+      property: chuong
+      direction: ASC
+    order:
+      - file.name
+      - loai
+      - thuat_ngu_goc
+      - trang
+  - type: table
+    name: "Theo loại"
+    groupBy:
+      property: loai
+      direction: ASC
+    order:
+      - file.name
+      - chuong
+      - thuat_ngu_goc

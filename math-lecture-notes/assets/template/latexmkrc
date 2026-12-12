@@ -1,0 +1,4 @@
+$pdf_mode = 5;          # XeLaTeX
+$bibtex_use = 2;
+$xelatex = 'xelatex -interaction=nonstopmode -halt-on-error -synctex=1 %O %S';
+$clean_ext = "synctex.gz xdv bbl run.xml listing";

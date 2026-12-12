@@ -1,0 +1,53 @@
+% !TEX program = xelatex
+% =====================================================================
+%  LECTURE NOTE — <TÊN HỌC PHẦN>
+%  Biên dịch: latexmk -xelatex main.tex   (hoặc xelatex → bibtex → xelatex ×2)
+% =====================================================================
+\documentclass[11pt,oneside]{report}
+\usepackage{lecturenote}
+
+% ---------- Thông tin tài liệu (sửa ở đây) ----------
+\newcommand{\TenHocPhan}{Tên học phần}
+\newcommand{\MaHocPhan}{MÃ HP}
+\newcommand{\TacGia}{Tên tác giả}
+\newcommand{\DonVi}{Khoa Toán Kinh tế -- Trường Đại học Kinh tế -- Luật, ĐHQG-HCM}
+\newcommand{\PhienBan}{Phiên bản 1.0 -- \today}
+\setshorttitle{\TenHocPhan}
+
+\begin{document}
+
+% ---------- Trang bìa ----------
+\begin{titlepage}
+  \centering
+  {\sffamily\large\DonVi\par}
+  \vspace{4cm}
+  {\sffamily\bfseries\color{lnBlue}\Huge BÀI GIẢNG\par}
+  \vspace{0.6cm}
+  {\sffamily\bfseries\color{lnBlue}\LARGE \TenHocPhan\par}
+  \vspace{0.3cm}
+  {\sffamily\large Mã học phần: \MaHocPhan\par}
+  \vfill
+  {\large \TacGia\par}
+  \vspace{0.4cm}
+  {\small\color{lnGray}\PhienBan\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\include{frontmatter/loinoidau}
+\tableofcontents
+\include{frontmatter/bandonoidung}
+
+\cleardoublepage
+\pagenumbering{arabic}
+% ---------- Các chương (mỗi chương một file) ----------
+\include{chapters/chuong01}
+% \include{chapters/chuong02}
+
+% ---------- Tài liệu tham khảo ----------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
