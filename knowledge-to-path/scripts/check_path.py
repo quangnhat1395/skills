@@ -8,14 +8,38 @@
    trùng (tránh hai đáp án đúng), bài sắp xếp ≥ 3 bước, ảnh có chú thích…
 2. Nếu có --html và Playwright: chạy mỗi bộ sinh bài --runs lần (bắt lỗi, kiểm
    tra chỉ số đáp án, và `check(_ans)` phải đúng), tự làm hết mọi bài (không lỗi
-   JavaScript), chụp màn hình trang chủ / thẻ lý thuyết / bài luyện vào --shots.
+   JavaScript, không cảnh báo KaTeX), chụp màn hình trang chủ / thẻ lý thuyết /
+   bài luyện vào --shots.
+Công thức ($…$, $$…$$) chứa chữ có dấu (tiếng Việt…) là ERROR: phông KaTeX không có
+các ký tự này nên trình duyệt báo "LaTeX-incompatible input" — viết chữ ra ngoài công thức.
 Thoát với mã 1 nếu có ERROR.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
+
+MATH = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$", re.S)
+NONASCII = re.compile(r"[^\x00-\x7f]")
+SAFE = set("∴∀∃¬→↔⇒⇔≤≥≠±×·∞∈∉⊂⊃∩∪∧∨αβγδεθλμπσφωΔΣΠΩ…−–")  # ký tự KaTeX có phông
+
+def bad_math(text):
+    """Các đoạn công thức có chữ mà phông KaTeX không có (chữ Việt có dấu…)."""
+    out = []
+    for m in MATH.finditer(text if isinstance(text, str) else ""):
+        chars = {c for c in NONASCII.findall(m.group(0)) if c not in SAFE}
+        if chars: out.append("%s (ký tự %s)" % (m.group(0)[:70], "".join(sorted(chars))[:12]))
+    return out
+
+def strings(x, path=""):
+    if isinstance(x, str): yield path, x
+    elif isinstance(x, dict):
+        for k, v in x.items(): yield from strings(v, path + "." + str(k))
+    elif isinstance(x, list):
+        for i, v in enumerate(x): yield from strings(v, path + "[%d]" % i)
 
 def static(course):
     errs, warns = [], []
     gens_used = set()
+    for path, text in strings(course.get("units", []), "units"):
+        for b in bad_math(text): errs.append("%s: chữ có dấu trong công thức %s — đưa chữ ra ngoài $…$" % (path, b))
     for ui, u in enumerate(course.get("units", [])):
         for li, l in enumerate(u.get("lessons", [])):
             where = "Unit %d bài %d (%s)" % (ui + 1, li + 1, l.get("title"))
@@ -55,6 +79,8 @@ def browser(html, shots, runs, gens_used):
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 420, "height": 860})
         js_err = []
         pg.on("pageerror", lambda e: js_err.append(str(e)))
+        katex_warn = set()
+        pg.on("console", lambda m: katex_warn.add(m.text[:160]) if m.type in ("warning", "error") and ("LaTeX" in m.text or "character metrics" in m.text or "KaTeX" in m.text) else None)
         pg.goto(url); pg.wait_for_timeout(600)
         have = set(pg.evaluate("() => Object.keys(window.__GEN || {})"))
         for g in sorted(gens_used - have): errs.append("course dùng bộ sinh %r nhưng GEN không có" % g)
@@ -63,7 +89,9 @@ def browser(html, shots, runs, gens_used):
             if (it.t === 'mcq' && !(it.a >= 0 && it.a < it.o.length && new Set(it.o).size === it.o.length)) bad.push('mcq sai chỉ số/trùng phương án');
             if (it.t === 'tf' && typeof it.a !== 'boolean') bad.push('tf thiếu a');
             if (it.t === 'num') { if (!it.check) bad.push('num thiếu check'); else if (it._ans && !it.check(it._ans)) bad.push('check(_ans) = false'); if (!it._ans) bad.push('num thiếu _ans'); }
-            if (!it.e) bad.push('thiếu giải thích e'); }
+            if (!it.e) bad.push('thiếu giải thích e');
+            const txt = [it.q, it.e, it.hint, ...(it.o || []), ...(it.f || [])].filter(x => typeof x === 'string').join(' ');
+            for (const m of txt.matchAll(/\\$\\$([\\s\\S]+?)\\$\\$|\\$([\\s\\S]+?)\\$/g)) if (/[\\u00C0-\\u024F\\u1E00-\\u1EFF]/.test(m[0])) { bad.push('chữ có dấu trong công thức: ' + m[0].slice(0, 50)); break; } }
           out[k] = [n, [...new Set(bad)]]; } return out; }""", runs)
         for k, (n, bad) in res.items():
             print("  bộ sinh %-14s %d lần%s" % (k, n, "" if not bad else "  ⚠ " + "; ".join(bad)))
@@ -92,6 +120,7 @@ def browser(html, shots, runs, gens_used):
                 if pg.is_disabled("#go"): errs.append("bài %d: kẹt ở nút %r" % (idx + 1, go)); break
                 pg.click("#go"); pg.wait_for_timeout(40)
         errs += ["lỗi JavaScript: " + e for e in js_err]
+        errs += ["cảnh báo KaTeX khi hiển thị: " + w for w in sorted(katex_warn)]
         b.close()
     return errs
 

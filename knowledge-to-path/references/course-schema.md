@@ -12,7 +12,8 @@ Ví dụ đầy đủ, đã kiểm thử: `example-course-linear-algebra-ch5.jso
     "key": "lotrinh-<slug>-ch5-v1",
     "brand": "#2448d8",
     "credit": "Nội dung tóm lược từ <i>Tên sách</i> (tác giả, giấy phép …); hình minh họa lấy từ sách.",
-    "search": "(tùy chọn) mô tả một câu cho thẻ meta"
+    "search": "(tùy chọn) mô tả một câu cho thẻ meta",
+    "figLabel": "(tùy chọn) nhãn sau chú thích hình, mặc định \"Hình từ sách\""
   },
   "units": [
     {
@@ -36,7 +37,8 @@ Ví dụ đầy đủ, đã kiểm thử: `example-course-linear-algebra-ch5.jso
 
 - `meta.key` là khóa localStorage lưu tiến độ — **mỗi lộ trình một khóa riêng**; đổi hậu tố `-v2` khi đổi cấu trúc bài (thêm/bớt bài) để tiến độ cũ không lệch.
 - `notes`: tên các note nguồn trong vault (để truy vết; engine không hiển thị).
-- Thẻ (`cards`): 1–3 thẻ mỗi bài, mỗi thẻ một ý, ≤ 80 từ. `b` là HTML nhỏ (`<b>`, `<i>`, `<br>`, danh sách) cộng KaTeX `$…$`/`$$…$$`. Thẻ có `img` **bắt buộc có `cap`** — chú thích dịch từ sách (lấy từ dòng `*…* — Hình từ sách, tr. N` dưới ảnh trong note); engine hiện `cap — Hình từ sách, <src>`.
+- Thẻ (`cards`): 1–3 thẻ mỗi bài, mỗi thẻ một ý, ≤ 80 từ. `b` là HTML nhỏ (`<b>`, `<i>`, `<br>`, danh sách) cộng KaTeX `$…$`/`$$…$$`. Thẻ có `img` **bắt buộc có `cap`** — chú thích dịch từ sách (lấy từ dòng `*…* — Hình từ sách, tr. N` dưới ảnh trong note); engine hiện `cap — <figLabel>, <src>` (mặc định `figLabel` = "Hình từ sách"; nguồn là slide bài giảng thì đặt `"figLabel": "Hình từ bài giảng"`, `src` = `"slide 9"`).
+- **KaTeX chỉ cho ký hiệu**: trong `$…$`/`$$…$$` (kể cả `\text{…}`) không có chữ có dấu — phông KaTeX không có chữ Việt. Chữ đặt ngoài công thức: `Mọi $M$ là $P$`; công thức kiểu $\forall x\,(H(x)\to C(x))$ thì giải nghĩa $H$, $C$ bằng chữ thường bên cạnh. `check_path.py` báo ERROR nếu vi phạm (cả trong câu do bộ sinh tạo).
 - `example`: một ví dụ giải từng bước, người học bấm để mở từng bước. Ví dụ không có trong sách thì ghi "(ngoài sách)" trong `h`.
 - Màu unit: dùng bảng 6 màu của ví dụ, xoay vòng.
 
@@ -50,7 +52,7 @@ Ví dụ đầy đủ, đã kiểm thử: `example-course-linear-algebra-ch5.jso
 | `order` | `q`, `s` (các bước theo đúng thứ tự, 3–6 bước), `e` | Lấy từ mục "Các bước" của note phương pháp. |
 | `gen` | `g` (tên bộ sinh trong GEN) | Mỗi lần gặp sinh một đề mới với số liệu ngẫu nhiên. |
 
-Mọi câu có `e`: giải thích ngắn vì sao đúng (hiện sau khi trả lời, cả khi đúng lẫn sai). Câu sai được đưa lại cuối bài và vào kho "Ôn lỗi sai".
+Mọi câu có `e`: giải thích ngắn vì sao đúng (được dùng `<b>`, `<i>`, KaTeX) (hiện sau khi trả lời, cả khi đúng lẫn sai). Câu sai được đưa lại cuối bài và vào kho "Ôn lỗi sai".
 
 ## Bộ sinh bài (generators.js)
 

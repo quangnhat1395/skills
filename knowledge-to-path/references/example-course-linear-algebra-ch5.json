@@ -720,7 +720,7 @@
      "cards": [
       {
        "h": "Hai cách đếm một trị riêng",
-       "b": "<b>Bội đại số</b>: số lần $\\lambda$ là nghiệm của $f$. <b>Bội hình học</b>: $\\dim E_\\lambda$. Luôn có $$1\\le\\text{bội hình học}\\le\\text{bội đại số}.$$ $A$ chéo hóa được $\\iff$ không có nghiệm phức và mọi trị riêng có hai loại bội bằng nhau.",
+       "b": "<b>Bội đại số</b> $a_\\lambda$: số lần $\\lambda$ là nghiệm của $f$. <b>Bội hình học</b> $g_\\lambda=\\dim E_\\lambda$. Luôn có $$1\\le g_\\lambda\\le a_\\lambda.$$ $A$ chéo hóa được $\\iff$ không có nghiệm phức và mọi trị riêng có hai loại bội bằng nhau.",
        "src": "tr. 293–295"
       },
       {

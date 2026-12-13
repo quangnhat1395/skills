@@ -21,6 +21,8 @@ Hỏi gộp một lần nếu thiếu, còn lại dùng mặc định:
 
 Nếu vault nằm trên máy người dùng (công cụ `mcp__remote-devices__*`), đọc note qua device_bash hoặc stage về; chỉ **tạo file mới** trong vault, không sửa/xóa note.
 
+**Nguồn không phải vault** (người dùng đưa thẳng PDF slide/giáo trình, tài liệu ôn tập và nói không cần tạo note Obsidian): bỏ bước 1, đọc thẳng tài liệu, chia unit theo mục của slide; hình lấy bằng cách render trang PDF (`pdftoppm -r 300`) rồi cắt vùng hình, nén palette (Pillow `quantize`) cho file nhẹ; đặt `meta.figLabel` (ví dụ `"Hình từ bài giảng"`) và `src` là `"slide N"`. Chỉ giao file HTML + artifact, không ghi vào vault.
+
 ### 1. Đọc note
 ```bash
 python scripts/read_vault.py "<Vault>/Kiến thức" --tag sach/<slug> --chapters 5 --out notes.json
@@ -37,6 +39,7 @@ Nếu người dùng đang theo dõi, gửi bảng kế hoạch (unit → bài �
 ### 3. Soạn course.json
 Theo bảng "Quy tắc soạn từ note" trong course-schema.md. Những điểm quyết định chất lượng:
 - **Thẻ ngắn, một ý, có công thức then chốt**; diễn đạt lại cho người mới, không chép nguyên note.
+- **Công thức chỉ chứa ký hiệu**: không viết chữ có dấu (tiếng Việt) trong `$…$`/`$$…$$`, kể cả trong `\text{…}` — phông KaTeX không có các ký tự này, trình duyệt sẽ báo cảnh báo và chữ hiển thị sai phông. Viết `Mọi $M$ là $P$`, không viết `$\text{Mọi } M \text{ là } P$`; công thức cần chú giải bằng chữ thì đặt tên ký hiệu rồi giải nghĩa ngoài công thức (`$H(x)$: “$x$ là người”`).
 - **Hình từ sách đưa vào thẻ kèm chú thích dịch** (`cap`) — lấy từ dòng chú thích dưới ảnh trong note; ảnh nào chưa có chú thích thì xem ảnh và viết chú thích theo sách (dịch), không để ảnh trơn.
 - **Câu hỏi đánh vào hiểu lầm thật** (callout dễ nhầm), phương án nhiễu là lỗi sinh viên hay mắc, không phải phương án vô lý.
 - Mỗi câu có giải thích `e` nói *vì sao*, không chỉ nhắc lại đáp án.
@@ -57,7 +60,7 @@ Script nhúng KaTeX (tự `npm install katex` vào cache nếu chưa có; không
 ```bash
 python scripts/check_path.py --course course.json --html "<out>.html" --shots shots/ --runs 300
 ```
-Kiểm tĩnh (đáp án hợp lệ, ghép cặp không trùng ô, có giải thích…), chạy mỗi bộ sinh 300 lần (lỗi, `check(_ans)`), tự làm hết mọi bài tìm lỗi JavaScript/kẹt nút, chụp màn hình. Sửa hết ERROR. Rồi **xem ảnh chụp** (công thức có vỡ không, hình có đúng chỗ không) và tự làm thử một bài như sinh viên. Với lộ trình lớn, giao một agent độc lập làm hết các bài và báo câu sai đáp án/khó hiểu.
+Kiểm tĩnh (đáp án hợp lệ, ghép cặp không trùng ô, có giải thích…), chạy mỗi bộ sinh 300 lần (lỗi, `check(_ans)`), tự làm hết mọi bài tìm lỗi JavaScript/kẹt nút/cảnh báo KaTeX (kể cả chữ có dấu trong công thức), chụp màn hình. Sửa hết ERROR. Rồi **xem ảnh chụp** (công thức có vỡ không, hình có đúng chỗ không) và tự làm thử một bài như sinh viên. Với lộ trình lớn, giao một agent độc lập làm hết các bài và báo câu sai đáp án/khó hiểu.
 
 ### 7. Giao
 - Ghi file HTML vào vault (`Lộ trình/`) — chỉ tạo file mới; bản cũ đã có thì ghi tên mới hoặc hỏi trước khi ghi đè.

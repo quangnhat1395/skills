@@ -109,8 +109,8 @@ h1,h2,h3{line-height:1.1;margin:0}
 .fb .in{max-width:680px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .fb.ok{background:light-dark(#e8f7ee,#123222)}.fb.no{background:light-dark(#fdecea,#3a1712)}
 .fb .msg{flex:1 1 300px}
-.fb .msg b{display:block;font-size:20px}
-.fb.ok .msg b{color:var(--ok)}.fb.no .msg b{color:var(--bad)}
+.fb .msg>b:first-child{display:block;font-size:20px}
+.fb.ok .msg>b:first-child{color:var(--ok)}.fb.no .msg>b:first-child{color:var(--bad)}
 .fb .btn{min-width:150px}
 .fb.ok .btn.pri{background:var(--ok);border-color:var(--ok)}.fb.no .btn.pri{background:var(--bad);border-color:var(--bad)}
 .end{text-align:center;padding-top:8vh}

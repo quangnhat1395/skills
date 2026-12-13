@@ -10,6 +10,7 @@ $('credit').innerHTML = (META.credit ? META.credit + ' ' : '') + 'Tiến độ c
 if (META.brand) document.documentElement.style.setProperty('--brand', META.brand);
 // ---------- trạng thái người học ----------
 const KEY = META.key || ('lotrinh-' + (META.title || 'course'));
+const FIG = META.figLabel || 'Hình từ sách';
 let S = { done: {}, xp: 0, days: {}, streak: 0, last: '', wrong: [] };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -65,7 +66,7 @@ function show() {
   bar(); const it = P.queue[P.i], st = $('stage'); P.cur = it; P.answered = false; P.ans = null;
   if (it.t === 'card') {
     const c = it.c;
-    st.innerHTML = `<div class="kind">Lý thuyết</div><h3>${c.h}</h3><div class="body">${c.b}</div>${c.img && IMGS[c.img] ? `<figure class="fig"><img alt="Hình minh họa từ sách" src="${IMGS[c.img]}"><figcaption>${CAPS[c.img] ? CAPS[c.img] + ' — ' : ''}Hình từ sách, ${esc(c.src)}</figcaption></figure>` : `<p class="src">Nguồn: ${esc(c.src)}</p>`}`;
+    st.innerHTML = `<div class="kind">Lý thuyết</div><h3>${c.h}</h3><div class="body">${c.b}</div>${c.img && IMGS[c.img] ? `<figure class="fig"><img alt="${esc(FIG)}" src="${IMGS[c.img]}"><figcaption>${CAPS[c.img] ? CAPS[c.img] + ' — ' : ''}${esc(FIG)}${c.src ? ', ' + esc(c.src) : ''}</figcaption></figure>` : `<p class="src">Nguồn: ${esc(c.src)}</p>`}`;
     setFB('', '', 'Tiếp tục'); P.answered = true;
   } else if (it.t === 'ex') {
     const c = it.c; P.step = 0;
